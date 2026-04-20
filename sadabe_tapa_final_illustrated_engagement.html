@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SADABE – Tsinjoarivo-Ambalaomby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Jost:wght@300;400;500;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#17351c;
+  --green:#2e6b33;
+  --green-2:#4ea35d;
+  --lime:#a9d86b;
+  --pale:#eef6e7;
+  --cream:#f8f4ec;
+  --sand:#d4c5a5;
+  --text:#1f2a1f;
+  --muted:#5b6d5f;
+  --shadow:0 20px 55px rgba(15,38,18,.15);
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:linear-gradient(180deg,#f6f7f2,#f9f6ef);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.page{display:none;animation:fade .45s ease both}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{width:min(1180px,calc(100% - 36px));margin:0 auto}
+.nav{position:fixed;inset:0 0 auto 0;height:78px;z-index:1000;background:rgba(23,53,28,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;cursor:pointer}
+.brand img{width:54px;height:54px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.08);padding:6px}
+.brand-txt strong{display:block;color:#fff;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.brand-txt span{display:block;color:rgba(255,255,255,.72);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links button{background:transparent;border:1px solid transparent;color:rgba(255,255,255,.84);padding:10px 14px;border-radius:999px;font:500 12px/1 'Jost',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.25s ease}
+.nav-links button:hover,.nav-links button.active{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+main{padding-top:78px}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:linear-gradient(120deg,rgba(10,26,10,.65),rgba(10,26,10,.25)),url('WhatsApp Image 2026-04-20 at 18.06.10.jpeg') center/cover no-repeat}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 78% 24%,rgba(169,216,107,.24),transparent 38%),linear-gradient(180deg,transparent 58%,rgba(10,24,10,.34) 100%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:28px;padding:42px 0 36px}
+.badge{display:inline-flex;gap:10px;align-items:center;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:var(--sand);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.hero-copy h1{margin-top:18px;font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5.5rem);line-height:.95;color:#fff;max-width:760px}
+.hero-copy h1 em{font-style:italic;color:var(--lime)}
+.hero-copy p{margin-top:18px;max-width:650px;color:rgba(255,255,255,.9);font-size:17px;line-height:1.75;font-family:'Crimson Text',serif}
+.hero-options{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-options a{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.92);color:var(--deep);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--shadow);transition:.25s ease}
+.hero-options a.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.hero-options a:hover{transform:translateY(-2px)}
+.hero-card{position:relative;display:grid;gap:18px;align-content:center;justify-items:end}
+.mascot-hero{position:relative;width:min(360px,92%);animation:swing 5.5s ease-in-out infinite;transform-origin:top center}
+@keyframes swing{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(4deg) translateY(8px)}}
+.mascot-shadow{position:absolute;bottom:-10px;left:50%;width:200px;height:28px;border-radius:50%;transform:translateX(-50%);background:rgba(0,0,0,.18);filter:blur(8px)}
+.hero-glass{width:min(420px,100%);padding:22px;border-radius:28px;background:rgba(245,240,232,.93);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.45)}
+.hero-glass h3{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--deep)}
+.hero-glass p{margin-top:10px;color:var(--muted);line-height:1.72}
+.home-partners{padding:18px 0 28px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border-top:1px solid rgba(255,255,255,.12)}
+.partners-label{color:#fff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.logo-marquee{position:relative;overflow:hidden;border-radius:20px;background:rgba(248,244,236,.92);border:1px solid rgba(23,53,28,.08);box-shadow:var(--shadow)}
+.logo-track{display:flex;gap:20px;align-items:center;width:max-content;padding:16px 0;animation:marquee 28s linear infinite}
+.logo-marquee:hover .logo-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.logo-chip{display:grid;place-items:center;min-width:168px;height:88px;border-radius:18px;background:#fff;margin-left:16px;padding:14px;border:1px solid rgba(0,0,0,.05)}
+.logo-chip img{max-width:140px;max-height:60px;object-fit:contain}
+.section{padding:84px 0}
+.section.alt{background:var(--pale)}
+.section.dark{background:linear-gradient(180deg,#17351c,#214927);color:#fff}
+.head{text-align:center;margin-bottom:42px}
+.eyebrow{display:inline-flex;align-items:center;justify-content:center;padding:7px 16px;border-radius:999px;background:rgba(78,163,93,.12);border:1px solid rgba(78,163,93,.18);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
+.dark .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--lime)}
+.title{margin-top:16px;font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05}
+.subtitle{margin:12px auto 0;max-width:760px;font-family:'Crimson Text',serif;font-size:20px;line-height:1.7;color:var(--muted)}
+.dark .subtitle{color:rgba(255,255,255,.78)}
+.page-top{padding:52px 0 16px;background:linear-gradient(180deg,var(--pale),#fff)}
+.page-top.dark{background:linear-gradient(180deg,#17351c,#254f2b)}
+.page-top-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.top-copy h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.8vw,4.4rem);line-height:1.02;color:var(--deep)}
+.page-top.dark .top-copy h1{color:#fff}
+.top-copy p{margin-top:16px;font-family:'Crimson Text',serif;font-size:20px;line-height:1.72;color:var(--muted)}
+.page-top.dark .top-copy p{color:rgba(255,255,255,.82)}
+.top-illustration{display:grid;justify-items:center}
+.top-illustration img{width:min(320px,80%);max-height:320px;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.16))}
+.top-illustration.float img{animation:floaty 5.8s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{background:#fff;border-radius:var(--radius);border:1px solid rgba(23,53,28,.08);box-shadow:var(--shadow);overflow:hidden}
+.card img{width:100%;height:240px;object-fit:cover}
+.card-body{padding:22px}
+.card-body h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--deep);margin-bottom:10px}
+.card-body p{color:var(--muted);line-height:1.78}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:26px}
+.metric{padding:24px;border-radius:20px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+.metric strong{display:block;font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--lime)}
+.metric span{display:block;margin-top:8px;color:rgba(255,255,255,.8);font-size:13px;line-height:1.6;letter-spacing:.06em;text-transform:uppercase}
+.photo-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);position:relative;background:#dfead6;min-height:240px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));color:#fff;font-size:13px;line-height:1.5}
+.span-7{grid-column:span 7}
+.span-5{grid-column:span 5}
+.span-4{grid-column:span 4}
+.span-6{grid-column:span 6}
+.span-8{grid-column:span 8}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.story .copy p{font-family:'Crimson Text',serif;font-size:20px;line-height:1.8;color:var(--muted);margin-bottom:12px}
+.story .copy ul{margin:10px 0 0 18px;color:var(--muted);line-height:1.8}
+.story .media{border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.story .media img{width:100%;height:100%;object-fit:cover}
+.project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.project{padding:24px;border-radius:22px;background:#fff;border:1px solid rgba(23,53,28,.08);box-shadow:var(--shadow)}
+.project-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.project-logo{width:78px;height:58px;border-radius:14px;background:#fff;display:grid;place-items:center;border:1px solid rgba(0,0,0,.06);padding:8px}
+.project-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.project h3{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--deep)}
+.project p{color:var(--muted);line-height:1.8}
+.timeline{display:grid;gap:18px}
+.event{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;padding:20px;border-radius:20px;background:#fff;border:1px solid rgba(23,53,28,.08);box-shadow:var(--shadow)}
+.event-date{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);padding-top:4px}
+.event h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--deep);margin-bottom:8px}
+.event p{color:var(--muted);line-height:1.8}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.partner{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:20px;display:grid;gap:12px;align-content:center;justify-items:center;border:1px solid rgba(23,53,28,.08)}
+.partner-logo{height:90px;display:grid;place-items:center;width:100%}
+.partner-logo img{max-width:150px;max-height:76px;object-fit:contain}
+.partner p{text-align:center;color:var(--muted);font-size:14px;line-height:1.65}
+.footer{padding:40px 0 60px;background:#17351c;color:rgba(255,255,255,.76)}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+.footer h4{margin-bottom:12px;color:#fff;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.footer p,.footer li{font-size:14px;line-height:1.7}
+.footer ul{list-style:none}
+.pill{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(78,163,93,.12);border:1px solid rgba(78,163,93,.18);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-top:12px}
+.quote{padding:22px 24px;border-left:4px solid var(--green-2);background:#fff;border-radius:0 20px 20px 0;box-shadow:var(--shadow);font-family:'Crimson Text',serif;font-size:22px;line-height:1.7;color:var(--deep)}
+.notice{padding:18px 22px;border-radius:20px;background:rgba(169,216,107,.14);border:1px solid rgba(169,216,107,.35);color:var(--deep);line-height:1.8}
+@media (max-width: 980px){
+  .hero-grid,.page-top-grid,.grid-2,.story,.footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+  .hero-card{justify-items:start}
+  .nav{height:auto;padding:10px 0}
+  main{padding-top:110px}
+  .nav .wrap{align-items:flex-start;flex-direction:column}
+  .nav-links{justify-content:flex-start}
+  .photo-grid{grid-template-columns:1fr}
+  .span-7,.span-5,.span-4,.span-6,.span-8{grid-column:span 1}
+  .event{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand" data-page="home">
+      <img src="Picture1(5).png" alt="SADABE">
+      <div class="brand-txt"><strong>SADABE</strong><span>Tsinjoarivo-Ambalaomby</span></div>
+    </div>
+    <div class="nav-links">
+      <button data-page="home" class="active">Accueil</button>
+      <button data-page="tapa">TAPA</button>
+      <button data-page="projets">Projets</button>
+      <button data-page="news">News</button>
+      <button data-page="recherche">Recherche</button>
+      <button data-page="rangers">Rangers</button>
+      <button data-page="partenaires">Partenaires</button>
+      <button data-page="sengager">S’engager</button>
+      <button data-page="contact">Contact</button>
+    </div>
+  </div>
+</nav>
+<main>
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="badge">Tongasoa • Welcome • Bienvenue</div>
+          <h1>Coexistence de l’<em>humain</em> et de la forêt dans la <em>TAPA</em></h1>
+          <p>La Nouvelle Aire Protégée de Tsinjoarivo-Ambalaomby relie conservation, recherche scientifique, engagement communautaire et apprentissage terrain. Ce site valorise les espèces malgaches, les échanges avec les communautés et les partenariats qui soutiennent la protection durable du paysage.</p>
+          <div class="hero-options">
+            <a href="#" data-page="tapa">Découvrir la TAPA</a>
+            <a href="#" data-page="news">News terrain</a>
+            <a href="#" data-page="recherche">Recherche scientifique</a>
+            <a href="#" data-page="sengager">S’engager</a>
+            <a href="#" data-page="rangers" class="alt">SADABE Rangers</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="mascot-hero">
+            <div class="mascot-shadow"></div>
+            <img src="1.png" alt="Lémurien de bienvenue">
+          </div>
+          <div class="hero-glass">
+            <h3>Une entrée vivante dans l’univers SADABE</h3>
+            <p>Le logo flottant a été retiré et remplacé par un élément animé plus chaleureux : un lémurien de bienvenue qui accompagne l’arrivée sur la page d’accueil et renforce l’identité visuelle du site.</p>
+            <span class="pill">Illustrations intégrées</span>
+          </div>
+        </div>
+      </div>
+      <div class="home-partners">
+        <div class="wrap">
+          <div class="partners-label">Partenaires en animation — logos uniquement</div>
+          <div class="logo-marquee">
+            <div class="logo-track">
+              <div class="logo-chip"><img src="anta-logo.png" alt="Université d'Antananarivo"></div>
+              <div class="logo-chip"><img src="UWE_Bristol_logo.svg.png" alt="UWE Bristol"></div>
+              <div class="logo-chip"><img src="rainforest-trust-logo.jpg" alt="Rainforest Trust"></div>
+              <div class="logo-chip"><img src="black-di-logo-png(2).png" alt="Darwin Initiative"></div>
+              <div class="logo-chip"><img src="348246931_780657150387579_3809177522593742962_n.jpg" alt="SOS Lemurs IUCN"></div>
+              <div class="logo-chip"><img src="unnamed(2).png" alt="Money for Madagascar"></div>
+              <div class="logo-chip"><img src="51172585_2314434338803299_6326936385529839616_n.jpg" alt="Ministère de l'Environnement"></div>
+              <div class="logo-chip"><img src="anta-logo.png" alt="Université d'Antananarivo"></div>
+              <div class="logo-chip"><img src="UWE_Bristol_logo.svg.png" alt="UWE Bristol"></div>
+              <div class="logo-chip"><img src="rainforest-trust-logo.jpg" alt="Rainforest Trust"></div>
+              <div class="logo-chip"><img src="black-di-logo-png(2).png" alt="Darwin Initiative"></div>
+              <div class="logo-chip"><img src="348246931_780657150387579_3809177522593742962_n.jpg" alt="SOS Lemurs IUCN"></div>
+              <div class="logo-chip"><img src="unnamed(2).png" alt="Money for Madagascar"></div>
+              <div class="logo-chip"><img src="51172585_2314434338803299_6326936385529839616_n.jpg" alt="Ministère de l'Environnement"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Points d’entrée</span>
+          <h2 class="title">Ce que le site met en avant</h2>
+          <p class="subtitle">Des pages claires, illustrées et cohérentes pour présenter la conservation, la recherche, l’engagement communautaire et les partenariats autour de Tsinjoarivo-Ambalaomby.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="WhatsApp Image 2026-04-20 at 18.06.02.jpeg" alt="Forêt et rivière de Tsinjoarivo-Ambalaomby">
+            <div class="card-body">
+              <h3>Un paysage forestier vivant</h3>
+              <p>La page d’accueil introduit immédiatement l’environnement naturel de la TAPA avec des visuels immersifs de forêt humide, de ruisseaux et de terrain.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="Diademed_Sifaka_(Propithecus_diadema).jpg" alt="Propithecus diadema à Tsinjoarivo">
+            <div class="card-body">
+              <h3>Des espèces emblématiques</h3>
+              <p>Les lémuriens, oiseaux et espèces malgaches étudiés dans l’aire protégée sont valorisés à travers les pages Recherche, News et Projets.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="WhatsApp Image 2026-04-20 at 18.06.10.jpeg" alt="Étudiants et volontaires 2026">
+            <div class="card-body">
+              <h3>Une dynamique humaine</h3>
+              <p>Le site montre aussi les étudiants, volontaires, chercheurs et communautés locales qui participent à la conservation et à la collecte de données.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">S’engager</span>
+          <h2 class="title">Rejoindre, soutenir ou financer une action</h2>
+          <p class="subtitle">La TAPA peut être soutenue de plusieurs manières : devenir volontaire, subventionner une initiative locale, financer un projet de conservation ou appuyer la recherche et la formation terrain.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="2.png" alt="Illustration SADABE Rangers">
+            <div class="card-body">
+              <h3>Devenir volontaire</h3>
+              <p>Contribuer aux activités terrain, à la collecte de données, à l’apprentissage pratique et à l’appui des équipes locales.</p>
+              <div class="hero-options" style="margin-top:16px"><a href="#" data-page="rangers">Voir les Rangers</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="5.png" alt="Illustration soutien aux initiatives">
+            <div class="card-body">
+              <h3>Subventionner une initiative</h3>
+              <p>Appuyer une action locale portée avec les communautés : sensibilisation, appui villageois, équipement léger ou activités à fort impact local.</p>
+              <div class="hero-options" style="margin-top:16px"><a href="#" data-page="sengager">Découvrir</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="4.png" alt="Illustration financement de projet">
+            <div class="card-body">
+              <h3>Financer un projet</h3>
+              <p>Soutenir des projets structurants en conservation, suivi écologique, recherche, engagement communautaire et renforcement institutionnel.</p>
+              <div class="hero-options" style="margin-top:16px"><a href="#" data-page="projets">Voir les projets</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-tapa">
+    <div class="page-top">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">Philosophie TAPA</div>
+          <h1>La philosophie de Tsinjoarivo‑Ambalaomby</h1>
+          <p>La TAPA protège un bloc forestier d’altitude remarquable tout en travaillant avec les communautés locales. La vision repose sur la coexistence, la sensibilisation, la gestion durable et le lien constant entre forêt, villages et savoirs locaux.</p>
+        </div>
+        <div class="top-illustration float"><img src="6.png" alt="Illustration lémurien salut"></div>
+      </div>
+    </div>
+    <section class="section alt">
+      <div class="wrap story">
+        <div class="copy">
+          <h2 class="title" style="font-size:2.3rem">Un territoire de biodiversité et de dialogue</h2>
+          <p>La gestion de la TAPA s’appuie sur une approche où la protection de l’habitat, la compréhension scientifique et l’implication des communautés se renforcent mutuellement.</p>
+          <ul>
+            <li>Protection des forêts humides et des corridors écologiques.</li>
+            <li>Dialogue avec les <em>olo be</em>, comités villageois et acteurs locaux.</li>
+            <li>Éducation et immersion pour étudiants, volontaires et chercheurs.</li>
+            <li>Recherche appliquée pour mieux connaître les espèces et le paysage.</li>
+          </ul>
+          <div class="notice" style="margin-top:16px">La page TAPA gagne ici une illustration douce en tête de page, plus cohérente avec l’identité du site et plus légère visuellement qu’un logo flottant.</div>
+        </div>
+        <div class="media"><img src="FARITRA-AROVANA-TSINJOARIVO-AMBALAOMBY-212x300.webp" alt="Visuel Faritra Arovana Tsinjoarivo-Ambalaomby"></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-projets">
+    <div class="page-top">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">Portefeuille</div>
+          <h1>Les projets qui soutiennent l’aire protégée</h1>
+          <p>Les initiatives menées dans la TAPA renforcent la conservation, la recherche, la participation locale et la collecte de données sur le terrain.</p>
+        </div>
+        <div class="top-illustration float"><img src="4.png" alt="Illustration tête de lémurien"></div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="wrap project-list">
+        <article class="project">
+          <div class="project-head"><div class="project-logo"><img src="black-di-logo-png(2).png" alt="Darwin Initiative"></div><h3>Darwin Initiative</h3></div>
+          <p>Projet axé sur la conservation, la recherche terrain, l’implication communautaire et le renforcement des systèmes de suivi dans la TAPA.</p>
+        </article>
+        <article class="project">
+          <div class="project-head"><div class="project-logo"><img src="rainforest-trust-logo.jpg" alt="Rainforest Trust"></div><h3>Rainforest Trust</h3></div>
+          <p>Appui à la protection du paysage et aux actions stratégiques liées à la sécurisation de l’habitat et à la conservation de la biodiversité.</p>
+        </article>
+        <article class="project">
+          <div class="project-head"><div class="project-logo"><img src="348246931_780657150387579_3809177522593742962_n.jpg" alt="SOS Lemurs IUCN"></div><h3>SOS Lemurs d’IUCN</h3></div>
+          <p>Programme centré sur les lémuriens, l’amélioration des connaissances scientifiques, les espèces ciblées et les approches locales de conservation.</p>
+        </article>
+        <article class="project">
+          <div class="project-head"><div class="project-logo"><img src="unnamed(2).png" alt="Money for Madagascar"></div><h3>Conservation Allies / appuis partenaires</h3></div>
+          <p>Complément de financement, accompagnement institutionnel et partenarial pour soutenir les interventions liées aux communautés, aux Rangers et à la gestion terrain.</p>
+        </article>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-news">
+    <div class="page-top">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">News • terrain</div>
+          <h1>Actualités & vie de terrain</h1>
+          <p>Les nouvelles du site mettent en avant les échanges avec les communautés, les célébrations de partenariat et les moments importants de la vie du programme.</p>
+        </div>
+        <div class="top-illustration float"><img src="3.png" alt="Illustration lémurien repos"></div>
+      </div>
+    </div>
+    <section class="section alt">
+      <div class="wrap timeline">
+        <article class="event">
+          <div class="event-date">Ambalaomby</div>
+          <div>
+            <h3>Discussions avec les <em>olo be</em> du village</h3>
+            <p>Les images assises ont été intégrées dans la page News pour illustrer les discussions communautaires à Ambalaomby. Elles montrent les échanges de terrain, l’écoute locale et les réunions villageoises qui nourrissent l’action de conservation.</p>
+          </div>
+        </article>
+        <div class="photo-grid">
+          <figure class="photo span-6"><img src="WhatsApp Image 2026-04-20 at 18.06.09.jpeg" alt="Discussion avec les olo be à Ambalaomby"><figcaption class="cap">Réunion communautaire à Ambalaomby avec les <em>olo be</em> et les équipes terrain.</figcaption></figure>
+          <figure class="photo span-6"><img src="WhatsApp Image 2026-04-20 at 18.06.09 (1).jpeg" alt="Discussion communautaire à Ambalaomby"><figcaption class="cap">Échanges ouverts sur la conservation, les besoins locaux et la participation communautaire.</figcaption></figure>
+        </div>
+        <article class="event">
+          <div class="event-date">Partenariat</div>
+          <div>
+            <h3>10 ans de partenariat universitaire</h3>
+            <p>L’image avec la pancarte a été placée dans les actualités pour célébrer les 10 ans de partenariat entre SADABE, l’Université d’Antananarivo et University of the West of England. Elle met en valeur la continuité des échanges scientifiques et de la formation de terrain.</p>
+          </div>
+        </article>
+        <div class="photo-grid">
+          <figure class="photo span-7"><img src="WhatsApp Image 2026-04-20 at 18.06.07.jpeg" alt="10 ans de partenariat SADABE Université d'Antananarivo UWE"><figcaption class="cap">Célébration des 10 ans de partenariat SADABE – Université d’Antananarivo – University of the West of England.</figcaption></figure>
+          <figure class="photo span-5"><img src="WhatsApp Image 2026-04-20 at 18.06.07.jpeg" alt="Mission dans la forêt de la TAPA"><figcaption class="cap">Le terrain reste au cœur de la recherche, du suivi écologique et du dialogue avec les communautés.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-recherche">
+    <div class="page-top dark">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">Recherche scientifique</div>
+          <h1>Tsinjoarivo‑Ambalaomby comme site d’immersion et d’étude</h1>
+          <p>Tsinjoarivo‑Ambalaomby permet à des universitaires malgaches et étrangers d’étudier les espèces malgaches, tout en pratiquant des immersions terrain qui approfondissent plusieurs sujets liés à la biodiversité, aux habitats et aux interactions humains‑forêt.</p>
+        </div>
+        <div class="top-illustration float"><img src="5.png" alt="Illustration lémurien explorateur"></div>
+      </div>
+    </div>
+    <section class="section dark">
+      <div class="wrap story">
+        <div class="copy" style="color:#fff">
+          <h2 class="title" style="font-size:2.3rem;color:#fff">Une plateforme de recherche collaborative</h2>
+          <p style="color:rgba(255,255,255,.82)">La TAPA accueille des travaux menés par des équipes universitaires et des partenaires scientifiques. L’approche favorise l’observation de terrain, la compréhension écologique fine et le renforcement des capacités.</p>
+          <ul style="color:rgba(255,255,255,.82)">
+            <li>Étude des lémuriens et autres espèces malgaches.</li>
+            <li>Travaux de suivi écologique et collecte de données.</li>
+            <li>Immersion prolongée dans le paysage forestier.</li>
+            <li>Coopérations entre institutions malgaches et étrangères.</li>
+          </ul>
+        </div>
+        <div class="media"><img src="Diademed_Sifaka_(Propithecus_diadema)_3.jpg" alt="Sifaka diadème en forêt"></div>
+      </div>
+      <div class="wrap" style="margin-top:34px">
+        <div class="photo-grid">
+          <figure class="photo span-4"><img src="WhatsApp Image 2026-04-20 at 18.06.02.jpeg" alt="Ruisseau forestier"><figcaption class="cap">Paysages forestiers mobilisés pour l’observation écologique.</figcaption></figure>
+          <figure class="photo span-4"><img src="WhatsApp Image 2026-04-20 at 18.06.07.jpeg" alt="Chercheur dans la forêt"><figcaption class="cap">Immersion et progression sur le terrain forestier.</figcaption></figure>
+          <figure class="photo span-4"><img src="WhatsApp Image 2026-04-20 at 18.06.01.jpeg" alt="Partenariat universitaire"><figcaption class="cap">Le partenariat universitaire structure la continuité de la recherche.</figcaption></figure>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><strong>Malagasy + internationaux</strong><span>Universitaires et chercheurs accueillis sur le site</span></div>
+          <div class="metric"><strong>Immersion terrain</strong><span>Approche au cœur des apprentissages et de la recherche</span></div>
+          <div class="metric"><strong>Espèces malgaches</strong><span>Études appliquées sur la faune, les habitats et les dynamiques écologiques</span></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-rangers">
+    <div class="page-top">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">SADABE Rangers</div>
+          <h1>Étudiants, volontaires et collecte de données</h1>
+          <p>Des étudiants malgaches sont accueillis à Tsinjoarivo‑Ambalaomby afin d’aider le personnel à réaliser les tâches de collecte de données. Les volontaires internationaux enrichissent aussi l’expérience de terrain et les échanges pédagogiques.</p>
+        </div>
+        <div class="top-illustration float"><img src="2.png" alt="Illustration SADABE Rangers"></div>
+      </div>
+    </div>
+    <section class="section alt">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Promotion 2026</span>
+          <h2 class="title">Les jeunes intégrés au programme</h2>
+          <p class="subtitle">Les images des jeunes ont été placées ici pour montrer l’accueil des étudiants et volontaires de l’année 2026 ainsi que leur intégration dans le dispositif de terrain.</p>
+        </div>
+        <div class="photo-grid">
+          <figure class="photo span-7"><img src="WhatsApp Image 2026-04-20 at 18.06.02.jpeg" alt="Étudiants et volontaires 2026 devant le bâtiment"><figcaption class="cap">Étudiants et volontaires 2026 accueillis sur le site.</figcaption></figure>
+          <figure class="photo span-5"><img src="WhatsApp Image 2026-04-20 at 18.06.01.jpeg" alt="Groupe de volontaires 2026"><figcaption class="cap">Groupe élargi de jeunes et volontaires mobilisés dans le programme.</figcaption></figure>
+        </div>
+        <div class="story" style="margin-top:28px">
+          <div class="media"><img src="WhatsApp Image 2026-04-20 at 18.06.07.jpeg" alt="Sortie terrain des Rangers"></div>
+          <div class="copy">
+            <h2 class="title" style="font-size:2.1rem">Ce que font les Rangers</h2>
+            <p>Les Rangers appuient la collecte de données, l’observation d’espèces, la participation à des sorties de terrain et l’apprentissage des méthodes de suivi écologique.</p>
+            <ul>
+              <li>Appui aux tâches de terrain avec le personnel SADABE.</li>
+              <li>Participation à la collecte et à l’organisation des données.</li>
+              <li>Renforcement des compétences en immersion réelle.</li>
+              <li>Découverte des enjeux de conservation à l’échelle locale.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-partenaires">
+    <div class="page-top">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">Partenaires</div>
+          <h1>Réseau d’institutions et d’appuis</h1>
+          <p>Les partenaires académiques, techniques et financiers contribuent à la conservation, à la recherche et au renforcement des activités menées dans la TAPA.</p>
+        </div>
+        <div class="top-illustration float"><img src="3.png" alt="Illustration lémurien couché"></div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="wrap partner-grid">
+        <article class="partner"><div class="partner-logo"><img src="anta-logo.png" alt="Université d'Antananarivo"></div><p>Université d’Antananarivo</p></article>
+        <article class="partner"><div class="partner-logo"><img src="UWE_Bristol_logo.svg.png" alt="University of the West of England"></div><p>University of the West of England</p></article>
+        <article class="partner"><div class="partner-logo"><img src="rainforest-trust-logo.jpg" alt="Rainforest Trust"></div><p>Rainforest Trust</p></article>
+        <article class="partner"><div class="partner-logo"><img src="black-di-logo-png(2).png" alt="Darwin Initiative"></div><p>Darwin Initiative</p></article>
+        <article class="partner"><div class="partner-logo"><img src="348246931_780657150387579_3809177522593742962_n.jpg" alt="SOS Lemurs IUCN"></div><p>SOS Lemurs d’IUCN</p></article>
+        <article class="partner"><div class="partner-logo"><img src="unnamed(2).png" alt="Money for Madagascar"></div><p>Money for Madagascar</p></article>
+        <article class="partner"><div class="partner-logo"><img src="51172585_2314434338803299_6326936385529839616_n.jpg" alt="Ministère de l'Environnement"></div><p>Ministère de l’Environnement</p></article>
+      </div>
+    </section>
+  </section>
+
+  
+  <section class="page" id="page-sengager">
+    <div class="page-top dark">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">S’engager avec SADABE</div>
+          <h1>Comment soutenir la TAPA concrètement</h1>
+          <p>Cette page rassemble les principales formes d’engagement autour de Tsinjoarivo‑Ambalaomby : volontariat, subvention d’initiatives locales, financement de projets, soutien à la recherche scientifique et accompagnement des activités de terrain.</p>
+        </div>
+        <div class="top-illustration float"><img src="1.png" alt="Illustration bienvenue engagement"></div>
+      </div>
+    </div>
+    <section class="section alt">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Formes d’engagement</span>
+          <h2 class="title">Des appuis adaptés à différents profils</h2>
+          <p class="subtitle">Institutions, universités, partenaires techniques, bailleurs, philanthropes ou personnes engagées peuvent contribuer selon leurs moyens et leurs objectifs.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="2.png" alt="Devenir volontaire">
+            <div class="card-body">
+              <h3>Devenir volontaire</h3>
+              <p>Participer à la vie du terrain, aux sorties de suivi, à l’appui logistique léger, à l’apprentissage des méthodes de collecte et à l’animation autour de la conservation.</p>
+              <ul>
+                <li>Immersion pratique sur site</li>
+                <li>Appui à la collecte de données</li>
+                <li>Expérience pédagogique et écologique</li>
+              </ul>
+              <div class="hero-options" style="margin-top:18px"><a href="#" data-page="rangers">Voir les Rangers</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="5.png" alt="Subventionner une initiative locale">
+            <div class="card-body">
+              <h3>Subventionner une initiative locale</h3>
+              <p>Appuyer une action concrète mise en œuvre avec les communautés locales : micro‑équipements, réunions de sensibilisation, appuis éducatifs, suivi local ou amélioration d’activités pilotes.</p>
+              <ul>
+                <li>Forte visibilité de l’impact local</li>
+                <li>Souplesse sur les petits appuis</li>
+                <li>Possibilité de cibler une initiative précise</li>
+              </ul>
+              <div class="hero-options" style="margin-top:18px"><a href="#" data-page="news">Voir le terrain</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="4.png" alt="Financer un projet">
+            <div class="card-body">
+              <h3>Financer un projet</h3>
+              <p>Contribuer à un projet structurant de conservation ou de recherche : suivi écologique, protection d’habitat, renforcement des Rangers, partenariat universitaire ou actions communautaires intégrées.</p>
+              <ul>
+                <li>Financement ciblé ou global</li>
+                <li>Alignement possible avec un thème précis</li>
+                <li>Valorisation institutionnelle du partenariat</li>
+              </ul>
+              <div class="hero-options" style="margin-top:18px"><a href="#" data-page="projets">Explorer les projets</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="6.png" alt="Soutenir la recherche scientifique">
+            <div class="card-body">
+              <h3>Soutenir la recherche scientifique</h3>
+              <p>Accompagner les immersions terrain, l’accueil d’universitaires, la documentation sur les espèces malgaches et l’amélioration continue des connaissances scientifiques utiles à la conservation.</p>
+              <ul>
+                <li>Appui à l’accueil de missions</li>
+                <li>Renforcement du lien université-terrain</li>
+                <li>Production de connaissances utiles</li>
+              </ul>
+              <div class="hero-options" style="margin-top:18px"><a href="#" data-page="recherche">Voir la recherche</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap grid-2">
+        <div class="card">
+          <img src="WhatsApp Image 2026-04-20 at 18.06.10 (1).jpeg" alt="Mission en forêt">
+          <div class="card-body">
+            <h3>Pourquoi soutenir ce paysage</h3>
+            <p>La TAPA relie forêt, communautés, jeunes, universités et partenaires techniques. Chaque appui contribue à protéger un paysage vivant tout en développant des compétences locales et des connaissances scientifiques.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Entrées rapides</h3>
+            <p>Choisissez l’option la plus adaptée selon votre profil et votre objectif d’engagement.</p>
+            <div class="hero-options" style="margin-top:18px">
+              <a href="#" data-page="rangers">Devenir volontaire</a>
+              <a href="#" data-page="projets">Financer un projet</a>
+              <a href="#" data-page="recherche">Soutenir la recherche</a>
+              <a href="#" data-page="contact" class="alt" style="color:var(--deep);border-color:rgba(23,53,28,.18)">Prendre contact</a>
+            </div>
+            <div class="quote" style="margin-top:22px">« S’engager avec SADABE, c’est rejoindre une dynamique qui protège la biodiversité tout en renforçant les capacités humaines autour de la TAPA. »</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+<section class="page" id="page-contact">
+    <div class="page-top">
+      <div class="wrap page-top-grid">
+        <div class="top-copy">
+          <div class="eyebrow">Contact</div>
+          <h1>Entrer en contact avec SADABE</h1>
+          <p>Pour les partenariats, la recherche, les échanges académiques ou les actions de terrain autour de la TAPA, cette page permet d’orienter les demandes vers l’équipe.</p>
+        </div>
+        <div class="top-illustration float"><img src="6.png" alt="Illustration lémurien bonjour"></div>
+      </div>
+    </div>
+    <section class="section alt">
+      <div class="wrap grid-2">
+        <div>
+          <div class="quote">« La TAPA est un espace de conservation, de recherche et de dialogue. Chaque collaboration renforce la protection du paysage et l’apprentissage partagé. »</div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Types de demandes</h3>
+            <p>Partenariats institutionnels, projets scientifiques, volontariat, visites de terrain, échanges académiques et coordination autour des activités de conservation.</p>
+            <div class="hero-options" style="margin-top:18px">
+              <a href="#" data-page="recherche">Recherche</a>
+              <a href="#" data-page="rangers">Rangers</a>
+              <a href="#" data-page="sengager">S’engager</a>
+              <a href="#" data-page="partenaires">Partenaires</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>SADABE</h4>
+      <p>Site vitrine consacré à la Tsinjoarivo‑Ambalaomby Protected Area, à la recherche scientifique, aux Rangers, aux actualités terrain, aux partenariats et aux différentes formes d’engagement autour de la TAPA.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li>Accueil</li><li>TAPA</li><li>Projets</li><li>News</li><li>S’engager</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Axes</h4>
+      <ul>
+        <li>Conservation</li><li>Recherche scientifique</li><li>SADABE Rangers</li><li>Partenariats</li><li>Engagement</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+const buttons = document.querySelectorAll('[data-page]');
+const pages = document.querySelectorAll('.page');
+function showPage(page) {
+  pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+buttons.forEach(btn => btn.addEventListener('click', e => {
+  e.preventDefault();
+  showPage(btn.dataset.page);
+}));
+</script>
+</body>
+</html>
